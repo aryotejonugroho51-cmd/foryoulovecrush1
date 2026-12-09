@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pesan Rahasia Khusus Buat Kamu ❤️</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tone.js untuk musik latar romantis tanpa file eksternal -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <!-- Google Fonts: Poppins & Dancing Script -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome untuk ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ffe4e6 0%, #fecdd3 50%, #fbcfe8 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            user-select: none;
+        }
+
+        .font-romantic {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        /* Glassmorphism Card */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.45);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            box-shadow: 0 20px 40px rgba(244, 63, 94, 0.15);
+        }
+
+        /* Animasi Beruang Melambai */
+        @keyframes wave {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(25deg); }
+            50% { transform: rotate(-10deg); }
+            75% { transform: rotate(25deg); }
+        }
+        .bear-arm-wave {
+            transform-origin: 75% 70%;
+            animation: wave 2s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .floating {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        /* Animasi Getar saat Password Salah */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+        .shake-anim {
+            animation: shake 0.4s ease-in-out;
+        }
+
+        /* Animasi Hujan Hati (Heart Confetti) */
+        .heart-particle {
+            position: fixed;
+            top: -10vh;
+            pointer-events: none;
+            z-index: 50;
+            animation: fall linear forwards;
+        }
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(360deg);
+            }
+        }
+
+        /* Transisi Halaman */
+        .page-section {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.6s ease-in-out;
+        }
+        .page-section.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        /* Kursor Typewriter */
+        .cursor-blink::after {
+            content: '|';
+            animation: blink 0.8s infinite;
+            color: #e11d48;
+        }
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+
+        /* CSS cadangan agar tata letak tetap rapi tanpa Tailwind CDN */
+        html,
+        body {
+            margin: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            min-height: 100vh;
+            min-height: 100svh;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        button,
+        input {
+            font-family: inherit;
+        }
+
+        .hidden { display: none !important; }
+        .flex { display: flex; }
+        .flex-col { flex-direction: column; }
+        .flex-wrap { flex-wrap: wrap; }
+        .items-center { align-items: center; }
+        .justify-center { justify-content: center; }
+        .justify-end { justify-content: flex-end; }
+        .w-full { width: 100%; }
+        .h-full { height: 100%; }
+        .h-6 { height: 24px; }
+        .w-16 { width: 64px; }
+        .h-16 { height: 64px; }
+        .w-20 { width: 80px; }
+        .h-20 { height: 80px; }
+        .w-44 { width: 176px; }
+        .h-44 { height: 176px; }
+        .w-48 { width: 192px; }
+        .max-w-md { max-width: 448px; }
+        .max-w-lg { max-width: 512px; }
+        .max-w-\[200px\] { max-width: 200px; }
+        .max-w-\[230px\] { max-width: 230px; }
+        .mx-auto { margin-left: auto; margin-right: auto; }
+        .mb-2 { margin-bottom: 8px; }
+        .mb-3 { margin-bottom: 12px; }
+        .mb-4 { margin-bottom: 16px; }
+        .mb-6 { margin-bottom: 24px; }
+        .mb-8 { margin-bottom: 32px; }
+        .mt-5 { margin-top: 20px; }
+        .gap-2 { gap: 8px; }
+        .gap-3 { gap: 12px; }
+        .gap-4 { gap: 16px; }
+        .p-4 { padding: 16px; }
+        .p-5 { padding: 20px; }
+        .p-6 { padding: 24px; }
+        .p-8 { padding: 32px; }
+        .px-3 { padding-left: 12px; padding-right: 12px; }
+        .px-4 { padding-left: 16px; padding-right: 16px; }
+        .px-6 { padding-left: 24px; padding-right: 24px; }
+        .px-8 { padding-left: 32px; padding-right: 32px; }
+        .py-1\.5 { padding-top: 6px; padding-bottom: 6px; }
+        .py-2 { padding-top: 8px; padding-bottom: 8px; }
+        .py-3 { padding-top: 12px; padding-bottom: 12px; }
+        .py-3\.5 { padding-top: 14px; padding-bottom: 14px; }
+        .py-4 { padding-top: 16px; padding-bottom: 16px; }
+        .rounded-full { border-radius: 9999px; }
+        .rounded-xl { border-radius: 12px; }
+        .rounded-2xl { border-radius: 16px; }
+        .rounded-3xl { border-radius: 24px; }
+        .relative { position: relative; }
+        .fixed { position: fixed; }
+        .top-4 { top: 16px; }
+        .left-4 { left: 16px; }
+        .z-10 { z-index: 10; }
+        .z-20 { z-index: 20; }
+        .z-40 { z-index: 40; }
+        .overflow-hidden { overflow: hidden; }
+        .text-center { text-align: center; }
+        .text-left { text-align: left; }
+        .text-xs { font-size: 12px; line-height: 16px; }
+        .text-sm { font-size: 14px; line-height: 20px; }
+        .text-base { font-size: 16px; line-height: 24px; }
+        .text-lg { font-size: 18px; line-height: 28px; }
+        .text-xl { font-size: 20px; line-height: 28px; }
+        .text-2xl { font-size: 24px; line-height: 32px; }
+        .text-3xl { font-size: 30px; line-height: 36px; }
+        .text-4xl { font-size: 36px; line-height: 40px; }
+        .text-6xl { font-size: 60px; line-height: 60px; }
+        .font-medium { font-weight: 500; }
+        .font-semibold { font-weight: 600; }
+        .font-bold { font-weight: 700; }
+        .italic { font-style: italic; }
+        .leading-relaxed { line-height: 1.625; }
+        .tracking-\[0\.5em\] { letter-spacing: 0.5em; }
+        .whitespace-pre-line { white-space: pre-line; }
+        .min-h-\[240px\] { min-height: 240px; }
+        .min-h-\[60px\] { min-height: 60px; }
+        .min-h-\[48px\] { min-height: 48px; }
+        .aspect-square { aspect-ratio: 1 / 1; }
+        .object-cover { object-fit: cover; }
+        .border { border-width: 1px; border-style: solid; }
+        .border-2 { border-width: 2px; border-style: solid; }
+        .border-4 { border-width: 4px; border-style: solid; }
+        .border-white { border-color: #fff; }
+        .border-white\/80 { border-color: rgba(255,255,255,.8); }
+        .border-rose-200 { border-color: #fecdd3; }
+        .border-rose-200:focus { border-color: #fb7185; }
+        .bg-white { background: #fff; }
+        .bg-white\/60 { background: rgba(255,255,255,.6); }
+        .bg-white\/70 { background: rgba(255,255,255,.7); }
+        .bg-white\/80 { background: rgba(255,255,255,.8); }
+        .bg-rose-100 { background: #ffe4e6; }
+        .bg-rose-500 { background: #f43f5e; }
+        .bg-rose-200 { background: #fecdd3; }
+        .bg-slate-200 { background: #e2e8f0; }
+        .bg-slate-900 { background: #0f172a; }
+        .bg-amber-100 { background: #fef3c7; }
+        .bg-\[\#25D366\] { background: #25d366; }
+        .text-white { color: #fff; }
+        .text-slate-600 { color: #475569; }
+        .text-slate-700 { color: #334155; }
+        .text-slate-800 { color: #1e293b; }
+        .text-rose-500 { color: #f43f5e; }
+        .text-rose-600 { color: #e11d48; }
+        .text-emerald-600 { color: #059669; }
+        .text-amber-700 { color: #b45309; }
+        .shadow-sm { box-shadow: 0 1px 2px rgba(15,23,42,.08); }
+        .shadow { box-shadow: 0 1px 3px rgba(15,23,42,.12); }
+        .shadow-md { box-shadow: 0 4px 8px rgba(15,23,42,.12); }
+        .shadow-lg { box-shadow: 0 10px 20px rgba(15,23,42,.14); }
+        .shadow-inner { box-shadow: inset 0 2px 4px rgba(15,23,42,.08); }
+        .shadow-rose-300\/50 { box-shadow: 0 10px 20px rgba(253,164,175,.5); }
+        .shadow-rose-400\/50 { box-shadow: 0 10px 20px rgba(251,113,133,.5); }
+        .shadow-green-300\/60 { box-shadow: 0 10px 20px rgba(134,239,172,.6); }
+        .backdrop-blur-sm { backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+        .transition { transition: all .2s ease; }
+        .transition-all { transition: all .15s ease; }
+        .transition-transform { transition: transform .2s ease; }
+        .active\:scale-95:active { transform: scale(.95); }
+        .hover\:scale-105:hover { transform: scale(1.05); }
+        .hover\:translate-x-1:hover { transform: translateX(4px); }
+        .hover\:bg-white:hover { background: #fff; }
+        .hover\:bg-slate-300:hover { background: #cbd5e1; }
+        .hover\:bg-rose-600:hover { background: #e11d48; }
+        .hover\:from-rose-600:hover { background: linear-gradient(to right,#e11d48,#db2777); }
+        .hover\:to-pink-600:hover { }
+        .hover\:bg-\[\#20bd5a\]:hover { background: #20bd5a; }
+        .bg-gradient-to-r { background: linear-gradient(to right,#f43f5e,#ec4899); }
+        .inline-block { display: inline-block; }
+        .drop-shadow-md { filter: drop-shadow(0 4px 3px rgba(15,23,42,.12)); }
+        .outline-none:focus { outline: none; }
+
+        @media (min-width: 640px) {
+            .sm\:text-2xl { font-size: 24px; line-height: 32px; }
+            .sm\:text-base { font-size: 16px; line-height: 24px; }
+            .sm\:text-lg { font-size: 18px; line-height: 28px; }
+            .sm\:p-8 { padding: 32px; }
+            .sm\:max-w-\[250px\] { max-width: 250px; }
+            .sm\:text-sm { font-size: 14px; line-height: 20px; }
+        }
+
+        @media (max-height: 700px) {
+            body { align-items: flex-start; padding-top: 12px; }
+            .glass-card { padding-top: 20px; padding-bottom: 20px; }
+        }
+
+        #passwordInput {
+            cursor: default;
+            caret-color: transparent;
+        }
+
+        .pin-keypad {
+            display: grid;
+            grid-template-columns: repeat(3, 64px);
+            justify-content: center;
+            gap: 10px;
+            margin: 4px auto 16px;
+        }
+
+        .pin-key {
+            width: 64px;
+            height: 56px;
+            border: 0;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.92);
+            color: #e11d48;
+            font-size: 20px;
+            font-weight: 700;
+            box-shadow: 0 5px 14px rgba(244, 63, 94, 0.12);
+            cursor: pointer;
+            transition: transform 0.12s ease, background 0.12s ease;
+        }
+
+        .pin-key:active {
+            transform: scale(0.94);
+            background: #fff1f2;
+        }
+
+        .pin-key.delete-key {
+            color: #64748b;
+        }
+
+        .pixel-heading {
+            font-family: 'Poppins', 'Courier New', monospace;
+            font-size: clamp(18px, 5vw, 24px);
+            line-height: 1.35;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-shadow: 2px 2px 0 #fecdd3;
+        }
+
+        .pixel-heart-wrap {
+            width: 74px;
+            height: 74px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 4px solid #fff;
+            border-radius: 20px;
+            background: #fff1f2;
+            box-shadow: 6px 6px 0 #fb7185;
+            image-rendering: pixelated;
+        }
+
+        .pixel-heart {
+            color: #f43f5e;
+            font-family: 'Courier New', monospace;
+            font-size: 46px;
+            line-height: 1;
+            animation: pixelBlink 1s steps(2, start) infinite;
+        }
+
+        @keyframes pixelBlink {
+            0%, 55% { transform: scale(1); opacity: 1; }
+            56%, 100% { transform: scale(0.82); opacity: 0.55; }
+        }
+
+        .arcade-date-button {
+            border: 3px solid #9f1239;
+            color: #fff;
+            background: linear-gradient(180deg, #fb7185 0%, #e11d48 100%);
+            box-shadow: 0 7px 0 #9f1239, 0 12px 18px rgba(244, 63, 94, 0.22);
+            text-shadow: 2px 2px 0 #9f1239;
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .arcade-date-button:active {
+            transform: translateY(5px);
+            box-shadow: 0 2px 0 #9f1239, 0 6px 12px rgba(244, 63, 94, 0.18);
+        }
+
+        .pixel-link {
+            display: inline-block;
+            padding: 8px 10px;
+            border: 2px dashed #fb7185;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.72);
+            text-decoration: none;
+            font-family: 'Courier New', monospace;
+            overflow-wrap: anywhere;
+        }
+
+        .pixel-back-button {
+            border: 2px solid #fda4af;
+            background: rgba(255, 255, 255, 0.72);
+            color: #be123c;
+            box-shadow: 3px 3px 0 #fecdd3;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center p-4 relative text-slate-800">
+
+    <!-- Kontrol Musik Mini -->
+    <button id="musicToggleBtn" onclick="toggleMusic()" class="hidden fixed top-4 left-4 z-40 bg-white/70 hover:bg-white text-rose-500 px-3 py-2 rounded-full shadow-md backdrop-blur-sm text-xs font-medium flex items-center gap-2 transition">
+        <i id="musicIcon" class="fas fa-volume-up"></i>
+        <span id="musicStatusText">Musik Nyala</span>
+    </button>
+
+    <!-- ========================================== -->
+    <!-- HALAMAN 0: LAYAR SANDI (PASSWORD 1245)     -->
+    <!-- ========================================== -->
+    <div id="page-lock" class="page-section active flex-col items-center justify-center w-full max-w-md glass-card rounded-3xl p-8 text-center">
+        <div class="w-20 h-20 bg-rose-100 rounded-full flex items-center justify-center mb-4 shadow-inner floating">
+            <i class="fas fa-lock text-3xl text-rose-500"></i>
+        </div>
+        <h2 class="text-2xl font-bold text-rose-600 mb-2">Pesan Terkunci 🔒</h2>
+        <p class="text-sm text-slate-600 mb-6">Masukkan 4 digit kode rahasia untuk membuka pesan ini.</p>
+
+        <!-- Input PIN -->
+        <input type="password" id="passwordInput" maxlength="4" inputmode="none" placeholder="••••"
+               readonly
+               class="w-48 text-center text-3xl tracking-[0.5em] font-bold text-rose-600 bg-white/80 border-2 border-rose-200 focus:border-rose-500 focus:outline-none rounded-2xl py-3 px-4 mb-4 shadow-sm transition"
+               aria-label="Kode rahasia 4 digit">
+
+        <div class="pin-keypad" aria-label="Keyboard nomor">
+            <button type="button" class="pin-key" onclick="addPinDigit('1')">1</button>
+            <button type="button" class="pin-key" onclick="addPinDigit('2')">2</button>
+            <button type="button" class="pin-key" onclick="addPinDigit('3')">3</button>
+            <button type="button" class="pin-key" onclick="addPinDigit('4')">4</button>
+            <button type="button" class="pin-key" onclick="addPinDigit('5')">5</button>
+            <button type="button" class="pin-key" onclick="addPinDigit('6')">6</button>
+            <button type="button" class="pin-key" onclick="addPinDigit('7')">7</button>
+            <button type="button" class="pin-key" onclick="addPinDigit('8')">8</button>
+            <button type="button" class="pin-key" onclick="addPinDigit('9')">9</button>
+            <button type="button" class="pin-key delete-key" onclick="deletePinDigit()" aria-label="Hapus angka">&#9003;</button>
+            <button type="button" class="pin-key" onclick="addPinDigit('0')">0</button>
+            <button type="button" class="pin-key" onclick="checkPassword()" aria-label="Buka kunci">&#10003;</button>
+        </div>
+
+        <button onclick="checkPassword()" class="w-full max-w-[200px] bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-600 hover:to-pink-600 text-white font-semibold py-3 px-6 rounded-2xl shadow-lg shadow-rose-300/50 transition transform active:scale-95">
+            Buka Kunci
+        </button>
+
+        <!-- Area Pesan Error / Clue / Bocoran Password -->
+        <div id="passwordFeedback" class="mt-5 min-h-[48px] text-sm font-medium transition-all"></div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- HALAMAN 1: KARAKTER LUCU & SAPAAN          -->
+    <!-- ========================================== -->
+    <div id="page-1" class="page-section flex-col items-center justify-center w-full max-w-md glass-card rounded-3xl p-8 text-center">
+        <!-- SVG Karakter Beruang Lucu Melambai -->
+        <div class="w-44 h-44 mb-4 floating">
+            <svg viewBox="0 0 200 200" class="w-full h-full drop-shadow-md">
+                <!-- Telinga Kiri & Kanan -->
+                <circle cx="55" cy="55" r="22" fill="#b45309"/>
+                <circle cx="55" cy="55" r="12" fill="#fcd34d"/>
+                <circle cx="145" cy="55" r="22" fill="#b45309"/>
+                <circle cx="145" cy="55" r="12" fill="#fcd34d"/>
+                
+                <!-- Badan -->
+                <ellipse cx="100" cy="145" rx="45" ry="40" fill="#d97706"/>
+                <ellipse cx="100" cy="148" rx="28" ry="26" fill="#fef3c7"/>
+                
+                <!-- Tangan Kiri (Diam) -->
+                <ellipse cx="52" cy="135" rx="14" ry="22" transform="rotate(25 52 135)" fill="#b45309"/>
+                
+                <!-- Tangan Kanan (Melambai) -->
+                <g class="bear-arm-wave">
+                    <ellipse cx="152" cy="115" rx="14" ry="24" transform="rotate(-35 152 115)" fill="#b45309"/>
+                    <!-- Hati kecil di dekat tangan -->
+                    <path d="M170 85 C170 80, 162 80, 162 86 C162 91, 170 96, 170 96 C170 96, 178 91, 178 86 C178 80, 170 80, 170 85 Z" fill="#f43f5e"/>
+                </g>
+
+                <!-- Kepala -->
+                <circle cx="100" cy="88" r="48" fill="#d97706"/>
+                
+                <!-- Pipi Merona -->
+                <ellipse cx="68" cy="96" rx="8" ry="5" fill="#fb7185" opacity="0.6"/>
+                <ellipse cx="132" cy="96" rx="8" ry="5" fill="#fb7185" opacity="0.6"/>
+
+                <!-- Mata -->
+                <circle cx="80" cy="82" r="5" fill="#1e293b"/>
+                <circle cx="82" cy="80" r="1.5" fill="#ffffff"/>
+                <circle cx="120" cy="82" r="5" fill="#1e293b"/>
+                <circle cx="122" cy="80" r="1.5" fill="#ffffff"/>
+
+                <!-- Moncong & Hidung -->
+                <ellipse cx="100" cy="98" rx="18" ry="14" fill="#fef3c7"/>
+                <ellipse cx="100" cy="93" rx="6" ry="4" fill="#451a03"/>
+                <path d="M93 102 Q100 109 107 102" stroke="#451a03" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+
+                <!-- Amplop Surat di Dada -->
+                <rect x="78" y="135" width="44" height="30" rx="4" fill="#ffffff" stroke="#f43f5e" stroke-width="2"/>
+                <path d="M78 135 L100 152 L122 135" fill="none" stroke="#f43f5e" stroke-width="2"/>
+                <circle cx="100" cy="150" r="4" fill="#e11d48"/>
+            </svg>
+        </div>
+
+        <h1 id="displayGreeting" class="text-xl sm:text-2xl font-bold text-rose-600 mb-6 leading-relaxed">
+            Hai indira , ada pesan rahasia khusus buat kamu...
+        </h1>
+
+        <button onclick="openMessageAndPlayMusic()" class="bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-600 hover:to-pink-600 text-white font-semibold py-3.5 px-8 rounded-full shadow-lg shadow-rose-400/50 transition transform hover:scale-105 active:scale-95 flex items-center gap-2 mx-auto">
+            <i class="fas fa-envelope-open-text"></i>
+            <span>Buka Pesan</span>
+        </button>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- HALAMAN 2: 3 POIN KAGUM + TYPEWRITER       -->
+    <!-- ========================================== -->
+    <div id="page-2" class="page-section flex-col items-center justify-center w-full max-w-lg glass-card rounded-3xl p-6 sm:p-8 text-left">
+        <!-- Foto Meme Samlekoomm di atas teks saat amplop terbuka -->
+        <div class="w-full flex justify-center mb-4">
+            <div class="relative rounded-2xl overflow-hidden shadow-lg border-4 border-white bg-slate-900 max-w-[230px] sm:max-w-[250px] aspect-square flex items-center justify-center">
+                <!-- Gambar Utama (Bisa ganti link URL di dalam defaultConfig.photoUrl pada kode JS di bawah) -->
+                <img id="displayEnvelopePhoto" 
+                     src="" 
+                     alt="Samlekoomm.." 
+                     class="w-full h-full object-cover">
+                
+                <!-- Ilustrasi SVG Cadangan Otomatis (Jika file lokal tidak terbaca di browser/preview) -->
+                <div id="fallbackMemeIllustration" class="hidden w-full h-full relative bg-[#e5e5e5] flex flex-col items-center justify-end overflow-hidden">
+                    <svg viewBox="0 0 300 300" class="w-full h-full">
+                        <!-- Dinding & Pintu Kuning -->
+                        <rect width="300" height="300" fill="#f3f4f6"/>
+                        <rect x="75" y="25" width="145" height="250" fill="#334155"/>
+                        <!-- Pintu Kuning Terbuka -->
+                        <polygon points="10,15 80,25 80,285 10,295" fill="#eab308" stroke="#a16207" stroke-width="2"/>
+                        <circle cx="68" cy="155" r="4" fill="#cbd5e1"/>
+                        <!-- Sosok Masuk Pintu Berpeci & Safari Krem -->
+                        <!-- Badan / Baju Safari -->
+                        <path d="M105,135 Q145,125 185,135 L192,220 L98,220 Z" fill="#e7e5e4" stroke="#a8a29e" stroke-width="1.5"/>
+                        <line x1="145" y1="132" x2="145" y2="220" stroke="#a8a29e" stroke-width="1.5"/>
+                        <!-- Kantong Baju -->
+                        <rect x="114" y="152" width="20" height="22" rx="2" fill="none" stroke="#a8a29e" stroke-width="1.5"/>
+                        <rect x="156" y="152" width="20" height="22" rx="2" fill="none" stroke="#a8a29e" stroke-width="1.5"/>
+                        <!-- Celana Hitam -->
+                        <rect x="106" y="220" width="35" height="60" fill="#1e293b"/>
+                        <rect x="149" y="220" width="35" height="60" fill="#1e293b"/>
+                        <!-- Kepala & Peci Hitam -->
+                        <ellipse cx="145" cy="105" rx="22" ry="25" fill="#d6a077"/>
+                        <path d="M123,92 Q145,86 167,92 L164,68 Q145,63 126,68 Z" fill="#0f172a"/>
+                        <!-- Mata & Senyum Ramah -->
+                        <circle cx="137" cy="102" r="2.2" fill="#1e293b"/>
+                        <circle cx="153" cy="102" r="2.2" fill="#1e293b"/>
+                        <path d="M138,114 Q145,119 152,114" stroke="#7c2d12" stroke-width="2" fill="none" stroke-linecap="round"/>
+                        <!-- Teks Meme Samlekoomm.. -->
+                        <text x="150" y="272" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="30" fill="#ffffff" stroke="#000000" stroke-width="6" paint-order="stroke">Samlekoomm..</text>
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-2 text-rose-500 font-semibold text-sm mb-3">
+            <i class="fas fa-sparkles"></i>
+            <span>Hal-hal yang bikin aku kagum...</span>
+        </div>
+
+        <!-- Kotak Teks Mengetik -->
+        <div class="w-full bg-white/60 rounded-2xl p-5 min-h-[240px] shadow-inner border border-white/80 mb-6">
+            <div id="typewriterContainer" class="text-slate-700 text-sm sm:text-base leading-relaxed space-y-3 whitespace-pre-line cursor-blink"></div>
+        </div>
+
+        <div class="w-full flex justify-end">
+            <button id="btnNextPage3" onclick="goToPage(3)" class="hidden bg-rose-500 hover:bg-rose-600 text-white font-medium py-3 px-6 rounded-2xl shadow-md transition transform hover:translate-x-1 items-center gap-2">
+                <span>Lanjut baca...</span>
+                <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- HALAMAN 3: PENGAKUAN & TOMBOL MENGHINDAR   -->
+    <!-- ========================================== -->
+    <div id="page-3" class="page-section flex-col items-center justify-center w-full max-w-md glass-card rounded-3xl p-8 text-center relative">
+        <div class="w-16 h-16 bg-rose-100 text-rose-500 rounded-full flex items-center justify-center mb-4 mx-auto shadow-sm">
+            <i class="fas fa-heart text-3xl animate-pulse"></i>
+        </div>
+
+        <h2 class="font-romantic text-3xl text-rose-600 mb-3">Jujur dari Hati...</h2>
+        
+        <p id="displayConfession" class="text-slate-700 text-base sm:text-lg font-medium leading-relaxed mb-6">
+            Sebenarnya udah lama aku nyimpen rasa ini. Aku nyaman banget sama kamu, dan aku pengen lebih dari sekadar teman. Mau nggak kamu jadi pacar aku?
+        </p>
+
+        <!-- Teks Lucu Saat Tombol Enggak Didekati -->
+        <div id="funnyDodgeText" class="h-6 text-xs sm:text-sm font-semibold text-rose-500 mb-4 italic"></div>
+
+        <!-- Area Tombol Pilihan -->
+        <div class="flex flex-wrap items-center justify-center gap-4 w-full min-h-[60px]">
+            <button id="btnYes" onclick="acceptConfession()" style="transform: scale(1);" class="bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-600 hover:to-pink-600 text-white font-bold py-3 px-8 rounded-2xl shadow-lg shadow-rose-400/50 transition-transform duration-200 z-10">
+                MAU ❤️
+            </button>
+
+            <button id="btnNo" onmouseover="dodgeButton()" ontouchstart="dodgeButton(event)" onclick="dodgeButton(event)" class="bg-slate-200 hover:bg-slate-300 text-slate-600 font-semibold py-3 px-6 rounded-2xl shadow transition-all duration-150">
+                Enggak 💔
+            </button>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- HALAMAN 4: PERAYAAN & WHATSAPP             -->
+    <!-- ========================================== -->
+    <div id="page-4" class="page-section flex-col items-center justify-center w-full max-w-md glass-card rounded-3xl p-8 text-center z-20">
+        <div class="text-6xl mb-4 animate-bounce">🥰🎉</div>
+        
+        <h2 class="font-romantic text-4xl text-rose-600 mb-3">Resmi Jadian!</h2>
+        
+        <p id="displayCelebration" class="text-slate-700 text-base sm:text-lg font-semibold leading-relaxed mb-8">
+            Yeay!! Makasih udah mau nerima aku. Mulai hari ini resmi ya! ❤️
+        </p>
+
+        <button onclick="sendWhatsApp()" class="w-full bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold py-4 px-6 rounded-2xl shadow-lg shadow-green-300/60 transition transform hover:scale-105 active:scale-95 flex items-center justify-center gap-3 mb-4">
+            <i class="fab fa-whatsapp text-2xl"></i>
+            <span>Kirim Jawaban ke WhatsApp</span>
+        </button>
+
+        <button onclick="goToPage(5)" class="w-full bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-600 hover:to-pink-600 text-white font-bold py-3.5 px-6 rounded-2xl shadow-lg shadow-rose-400/50 transition transform hover:scale-105 active:scale-95">
+            <span>Lanjut ke Pesan Penutup 💌</span>
+        </button>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- HALAMAN 5: PESAN PENUTUP & DATE PLANNER    -->
+    <!-- ========================================== -->
+    <div id="page-5" class="page-section flex-col items-center justify-center w-full max-w-md glass-card rounded-3xl p-6 sm:p-8 text-center z-20">
+        <div class="pixel-heart-wrap mb-3" aria-label="Hati berkedip">
+            <span class="pixel-heart">♥</span>
+        </div>
+
+        <h2 class="pixel-heading text-rose-600 mb-4">💌 PESAN PENUTUP</h2>
+
+        <p class="text-slate-700 text-sm sm:text-base leading-relaxed mb-4">
+            Makasih banyak ya udah mau baca sampai akhir dan nerima aku. Aku seneng banget hari ini! Jangan lupa jaga kesehatan dan selalu bahagia ya, Love. ❤️
+        </p>
+
+        <p class="text-slate-700 text-sm sm:text-base leading-relaxed mb-5">
+            Kalo mau ketemu aku, kamu bisa langsung telpon, WA, atau pakai web khusus yang udah aku siapin di bawah ini ya:
+        </p>
+
+        <button onclick="openDatePlanner()" class="arcade-date-button w-full py-4 px-5 rounded-2xl font-bold mb-3">
+            📅 Buka Date Planner Kita 💌
+        </button>
+
+        <a href="https://foryoulove1.vercel.app/" target="_blank" rel="noopener noreferrer"
+           class="pixel-link text-rose-600 text-xs sm:text-sm mb-5 break-all">
+            https://foryoulove1.vercel.app/
+        </a>
+
+        <button onclick="goToPage(4)" class="pixel-back-button px-5 py-2 rounded-xl text-sm font-semibold">
+            &lt;- Kembali
+        </button>
+    </div>
+
+    <script>
+        // =========================================================================
+        // PENGATURAN KATA-KATA, FOTO, EMAIL & WHATSAPP (SILAKAN EDIT DI SINI)
+        // =========================================================================
+        const defaultConfig = {
+            // 1. Teks sapaan di Halaman 1
+            greeting: "Hai indira , ada pesan rahasia khusus buat kamu...",
+
+            // 2. Link / Nama file foto yang muncul di atas teks saat amplop terbuka (Halaman 2)
+            // Tips: Jika file foto ada di folder yang sama, tulis namanya misal "image_dd7fff.png"
+            // Atau ganti dengan link gambar online (https://...) agar selalu muncul di HP orang lain.
+            photoUrl: "indira-photo.png",
+
+            // 3. Teks kekaguman dengan efek mengetik (Halaman 2) - gunakan \n untuk baris baru
+            points: "1. Senyum kamu selalu bikin hari lebih baik.\n2. Selalu seru kalau ngobrol sama kamu.\n3. Kamu orangnya perhatian banget.\n\nDan yang terakhir, kamu adalah makhluk ciptaan Tuhan yang paling indah. Kalau disuruh milih siapa ciptaan Tuhan yang indah, bunga atau kamu? Ya kamu lah, kamu adalah anugerah love ❤️",
+
+            // 4. Teks pengakuan / nembak (Halaman 3)
+            confession: "Sebenarnya udah lama aku nyimpen rasa ini. Aku nyaman banget sama kamu, dan aku pengen lebih dari sekadar teman. Mau nggak kamu jadi pacar aku?",
+
+            // 5. Teks perayaan setelah klik MAU (Halaman 4)
+            celebration: "Yeay!! Makasih udah mau nerima aku. Mulai hari ini resmi ya! ❤️",
+
+            // 6. Nomor WhatsApp tujuan (Gunakan awalan 62 tanpa tanda + atau spasi)
+            waNumber: "+62 858-2502-7073",
+
+            // 7. Pesan otomatis yang terkirim ke WhatsApp
+            waMessage: "Hai! Aku udah baca webnya, dan jawabanku: IYA, AKU MAU ❤️",
+
+            // 8. Alamat email kamu untuk konfirmasi diam-diam saat dia klik MAU
+            emailTarget: "charliechang527@gmail.com"
+        };
+        // =========================================================================
+
+        function applyConfigToUI() {
+            document.getElementById('displayGreeting').textContent = defaultConfig.greeting;
+            
+            const photoEl = document.getElementById('displayEnvelopePhoto');
+            if (photoEl && defaultConfig.photoUrl) {
+                photoEl.src = defaultConfig.photoUrl;
+                photoEl.style.display = 'block';
+                document.getElementById('fallbackMemeIllustration').classList.add('hidden');
+            } else if (photoEl) {
+                photoEl.style.display = 'none';
+                document.getElementById('fallbackMemeIllustration').classList.remove('hidden');
+            }
+
+            document.getElementById('displayConfession').textContent = defaultConfig.confession;
+            document.getElementById('displayCelebration').textContent = defaultConfig.celebration;
+        }
+
+        // ==========================================
+        // LOGIKA PASSWORD (1245) & CLUE BERTAHAP
+        // ==========================================
+        const CORRECT_PW = "1245";
+        let wrongAttempts = 0;
+
+        function addPinDigit(digit) {
+            const input = document.getElementById('passwordInput');
+            if (input.value.length >= 4) return;
+            input.value += digit;
+
+            if (input.value.length === 4) {
+                setTimeout(checkPassword, 180);
+            }
+        }
+
+        function deletePinDigit() {
+            const input = document.getElementById('passwordInput');
+            input.value = input.value.slice(0, -1);
+        }
+
+        function checkPassword() {
+            const input = document.getElementById('passwordInput');
+            const feedback = document.getElementById('passwordFeedback');
+            const val = input.value.trim();
+
+            if (val === CORRECT_PW) {
+                feedback.innerHTML = '<span class="text-emerald-600"><i class="fas fa-check-circle"></i> Sandi benar! Membuka pesan...</span>';
+                setTimeout(() => {
+                    goToPage(1);
+                }, 600);
+            } else {
+                wrongAttempts++;
+                input.value = "";
+                input.classList.remove('shake-anim');
+                void input.offsetWidth; // trigger reflow
+                input.classList.add('shake-anim');
+
+                if (wrongAttempts >= 10) {
+                    feedback.innerHTML = `<span class="text-rose-600 bg-rose-100 px-3 py-1.5 rounded-xl inline-block">Udah ${wrongAttempts}x salah nih 😅 Nih aku kasih tau sandinya: <b>1245</b></span>`;
+                } else if (wrongAttempts >= 5) {
+                    feedback.innerHTML = `<span class="text-amber-700 bg-amber-100 px-3 py-1.5 rounded-xl inline-block">Clue: 4 angka urut dari 1 sampai 5, tapi angka 3-nya hilang 😉 (Salah ${wrongAttempts}x)</span>`;
+                } else {
+                    feedback.innerHTML = `<span class="text-rose-500">Sandi salah! Coba tebak lagi ya... (${wrongAttempts}/5)</span>`;
+                }
+            }
+        }
+
+        // ==========================================
+        // NAVIGASI HALAMAN
+        // ==========================================
+        function goToPage(pageNum) {
+            document.querySelectorAll('.page-section').forEach(sec => {
+                sec.classList.remove('active');
+            });
+            const target = pageNum === 0 ? document.getElementById('page-lock') : document.getElementById(`page-${pageNum}`);
+            if (target) {
+                target.classList.add('active');
+            }
+
+            if (pageNum === 2) {
+                startTypewriter();
+            }
+        }
+
+        // ==========================================
+        // MUSIK LATAR LEMBUT (TONE.JS)
+        // ==========================================
+        let isMusicPlaying = false;
+        let musicLoop = null;
+        let synth = null;
+
+        async function openMessageAndPlayMusic() {
+            await startRomanticMusic();
+            goToPage(2);
+        }
+
+        async function startRomanticMusic() {
+            if (isMusicPlaying) return;
+            try {
+                await Tone.start();
+                
+                // Menggunakan PolySynth lembut seperti kotak musik / piano elektrik halus
+                synth = new Tone.PolySynth(Tone.Synth, {
+                    oscillator: { type: "sine" },
+                    envelope: {
+                        attack: 0.4,
+                        decay: 0.8,
+                        sustain: 0.4,
+                        release: 2.0
+                    }
+                }).toDestination();
+                synth.volume.value = -14; // Pelan dan lembut
+
+                // Melodi romantis sederhana (C Major -> A Minor -> F Major -> G Major)
+                const melody = [
+                    { time: "0:0", note: ["C4", "E4", "G4"], duration: "2n" },
+                    { time: "0:2", note: "E5", duration: "4n" },
+                    { time: "0:3", note: "D5", duration: "4n" },
+                    { time: "1:0", note: ["A3", "C4", "E4"], duration: "2n" },
+                    { time: "1:2", note: "C5", duration: "4n" },
+                    { time: "1:3", note: "B4", duration: "4n" },
+                    { time: "2:0", note: ["F3", "A3", "C4"], duration: "2n" },
+                    { time: "2:2", note: "A4", duration: "4n" },
+                    { time: "2:3", note: "C5", duration: "4n" },
+                    { time: "3:0", note: ["G3", "B3", "D4"], duration: "2n" },
+                    { time: "3:2", note: "B4", duration: "2n" }
+                ];
+
+                const part = new Tone.Part((time, value) => {
+                    synth.triggerAttackRelease(value.note, value.duration, time);
+                }, melody);
+
+                part.loop = true;
+                part.loopEnd = "4m";
+                part.start(0);
+
+                Tone.Transport.bpm.value = 72; // Tempo lambat romantis
+                Tone.Transport.start();
+
+                isMusicPlaying = true;
+                document.getElementById('musicToggleBtn').classList.remove('hidden');
+            } catch (e) {
+                console.log("Audio autoplay menunggu interaksi:", e);
+            }
+        }
+
+        function toggleMusic() {
+            const icon = document.getElementById('musicIcon');
+            const text = document.getElementById('musicStatusText');
+            if (isMusicPlaying) {
+                Tone.Transport.pause();
+                isMusicPlaying = false;
+                icon.className = "fas fa-volume-mute";
+                text.textContent = "Musik Mati";
+            } else {
+                Tone.Transport.start();
+                isMusicPlaying = true;
+                icon.className = "fas fa-volume-up";
+                text.textContent = "Musik Nyala";
+            }
+        }
+
+        // ==========================================
+        // EFEK MESIN TIK (TYPEWRITER) HALAMAN 2
+        // ==========================================
+        let typewriterTimeout = null;
+        function startTypewriter() {
+            const container = document.getElementById('typewriterContainer');
+            const btnNext = document.getElementById('btnNextPage3');
+            const fullText = defaultConfig.points;
+            
+            container.textContent = "";
+            container.classList.add('cursor-blink');
+            btnNext.classList.add('hidden');
+            btnNext.classList.remove('flex');
+
+            if (typewriterTimeout) clearTimeout(typewriterTimeout);
+
+            let idx = 0;
+            function typeChar() {
+                if (idx < fullText.length) {
+                    container.textContent += fullText.charAt(idx);
+                    idx++;
+                    // Kecepatan mengetik natural
+                    const delay = fullText.charAt(idx - 1) === '\n' ? 350 : 35;
+                    typewriterTimeout = setTimeout(typeChar, delay);
+                } else {
+                    container.classList.remove('cursor-blink');
+                    btnNext.classList.remove('hidden');
+                    btnNext.classList.add('flex');
+                }
+            }
+            typeChar();
+        }
+
+        // ==========================================
+        // LOGIKA TOMBOL MENGHINDAR (HALAMAN 3)
+        // ==========================================
+        const funnyPhrases = [
+            "Eits, nggak kena!",
+            "Yakin nih?",
+            "Tombolnya rusak kayaknya",
+            "Udah klik yang sebelah aja",
+            "Wlee gak kena udh terima aja 😜",
+            "Tombol ini cuma pajangan doang",
+            "Coba lagi, tetep gak bakal bisa!",
+            "Arahin jarinya ke tombol MAU aja ❤️"
+        ];
+        let yesScale = 1;
+
+        function dodgeButton(e) {
+            if (e) e.preventDefault();
+            
+            const btnNo = document.getElementById('btnNo');
+            const btnYes = document.getElementById('btnYes');
+            const funnyText = document.getElementById('funnyDodgeText');
+
+            // Ubah tombol No menjadi fixed agar bebas melompat di seluruh layar
+            btnNo.style.position = 'fixed';
+            btnNo.style.zIndex = '40';
+
+            // Hitung batas aman layar agar tombol tidak keluar viewport
+            const padding = 20;
+            const maxX = window.innerWidth - btnNo.offsetWidth - padding;
+            const maxY = window.innerHeight - btnNo.offsetHeight - padding;
+
+            const randomX = Math.max(padding, Math.floor(Math.random() * maxX));
+            const randomY = Math.max(padding, Math.floor(Math.random() * maxY));
+
+            btnNo.style.left = `${randomX}px`;
+            btnNo.style.top = `${randomY}px`;
+
+            // Perbesar tombol MAU secara bertahap
+            yesScale = Math.min(yesScale + 0.12, 2.2);
+            btnYes.style.transform = `scale(${yesScale})`;
+
+            // Tampilkan teks lucu acak
+            const randomPhrase = funnyPhrases[Math.floor(Math.random() * funnyPhrases.length)];
+            funnyText.textContent = randomPhrase;
+        }
+
+        // ==========================================
+        // KONFIRMASI EMAIL DIAM-DIAM & HUJAN HATI
+        // ==========================================
+        function acceptConfession() {
+            // Sembunyikan tombol Enggak jika sedang melayang
+            document.getElementById('btnNo').style.display = 'none';
+
+            // 1. Kirim notifikasi email secara diam-diam (Silent Background Fetch)
+            sendSilentEmailNotification();
+
+            // 2. Pindah ke Halaman 4
+            goToPage(4);
+
+            // 3. Jalankan Hujan Hati (Heart Confetti)
+            startHeartConfetti();
+        }
+
+        function sendSilentEmailNotification() {
+            const targetEmail = defaultConfig.emailTarget;
+            if (!targetEmail || targetEmail === "emailkamu@gmail.com") return;
+
+            // Menggunakan FormSubmit AJAX endpoint secara diam-diam tanpa notifikasi ke user
+            fetch(`https://formsubmit.co/ajax/${encodeURIComponent(targetEmail)}`, {
+                method: "POST",
+                headers: { 
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify({
+                    _subject: "💖 KABAR BAHAGIA! Dia Klik MAU!",
+                    pesan: "Selamat! Dia baru saja menekan tombol MAU ❤️ di website rahasia kamu.",
+                    waktu: new Date().toLocaleString('id-ID')
+                })
+            }).catch(() => {
+                // Abaikan error secara diam-diam agar tidak mengganggu pengalaman user
+            });
+        }
+
+        function startHeartConfetti() {
+            const hearts = ['❤️', '💖', '💕', '💗', '💓', '🌸'];
+            
+            // Buat hujan hati terus-menerus
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.className = 'heart-particle';
+                heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.fontSize = (Math.random() * 20 + 16) + 'px';
+                
+                const duration = Math.random() * 2 + 2.5;
+                heart.style.animationDuration = duration + 's';
+                
+                document.body.appendChild(heart);
+
+                setTimeout(() => {
+                    heart.remove();
+                }, duration * 1000);
+            }, 150);
+        }
+
+        // ==========================================
+        // KIRIM JAWABAN KE WHATSAPP
+        // ==========================================
+        function sendWhatsApp() {
+            const phone = defaultConfig.waNumber.replace(/[^0-9]/g, '');
+            const message = defaultConfig.waMessage;
+            const waUrl = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+            window.open(waUrl, '_blank');
+        }
+
+        function openDatePlanner() {
+            window.open('https://foryoulove1.vercel.app/', '_blank', 'noopener,noreferrer');
+        }
+
+        document.addEventListener('keydown', function(event) {
+            if (!document.getElementById('page-lock').classList.contains('active')) return;
+
+            if (/^[0-9]$/.test(event.key)) {
+                addPinDigit(event.key);
+            } else if (event.key === 'Backspace') {
+                deletePinDigit();
+            } else if (event.key === 'Enter') {
+                checkPassword();
+            }
+        });
+
+        // Inisialisasi tampilan saat halaman dimuat
+        window.onload = function() {
+            applyConfigToUI();
+        };
+    </script>
+</body>
+</html>
